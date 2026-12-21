@@ -14,6 +14,27 @@ bun add @mahdidevroom/ansi
 npm install @mahdidevroom/ansi
 ```
 
+### Troubleshooting
+
+#### npm 12.x:
+```bash
+npm install github:mahdidevroom/pie --allow-git=all
+```
+
+Or
+
+```bash
+npm config set allow-git=all
+npm i github:mahdidevroom/ansi
+```
+
+#### npm 11.x:
+```bash
+npm install github:mahdidevroom/ansi --userconfig=/dev/null
+```
+
+
+
 ## Usage
 
 ```ts
