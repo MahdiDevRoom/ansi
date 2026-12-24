@@ -1,0 +1,19 @@
+{
+  "name": "ansi",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": {
+    "email": "mahdidevroom@gmail.com",
+    "name": "MahdiDevRoom",
+    "url": "http://github.com/mahdiDevRoom/"
+  },
+  "repository":{
+    "type": "git",
+    "url": "http://github.com/mahdiDevRoom/ansi"
+  },
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
