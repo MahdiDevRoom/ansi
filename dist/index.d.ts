@@ -16,11 +16,18 @@ export type MouseEventType =
   | 'scrollRight';
 
 declare const _default: {
-  reset:         string; bold:            string;
-  dim:           string; italic:          string;
-  underline:     string; blink:           string;
-  inverse:       string; hidden:          string;
-  strikethrough: string; doubleUnderline: string;
+  reset:          string,  resetBold:           string,  
+  resetDim:       string, resetItalic:          string,
+  resetUnderline: string, resetDoubleUnderline: string, 
+  resetBlink:     string, resetInverse:         string,
+  resetHidden:    string, resetStrikethrough:   string,
+  resetFg:        string, resetBg:              string,
+
+  bold:            string, dim:           string, 
+  italic:          string, underline:     string, 
+  blink:           string, inverse:       string, 
+  hidden:          string, strikethrough: string, 
+  doubleUnderline: string,
 
   black:   string; brightBlack:   string;
   red:     string; brightRed:     string;

@@ -1,18 +1,26 @@
 /**
  * @name ansi
- * @version 1.0.0
+ * @version 1.1.0
  * @author MahdiDevRoom
  * @license MIT
  * @see http://github.com/mahdiDevRoom/ansi
  */
 
 export default {
+  // Reset
+  reset:          '\x1b[0m',  resetBold:            '\x1b[22m',  
+  resetDim:       '\x1b[22m', resetItalic:          '\x1b[23m',
+  resetUnderline: '\x1b[24m', resetDoubleUnderline: '\x1b[24m', 
+  resetBlink:     '\x1b[25m', resetInverse:         '\x1b[27m',
+  resetHidden:    '\x1b[28m', resetStrikethrough:   '\x1b[29m',
+  resetFg:        '\x1b[39m', resetBg:              '\x1b[49m',
+
   // Effects
-  reset:         '\x1b[0m', bold: '\x1b[1m',
-  dim:           '\x1b[2m', italic: '\x1b[3m',
-  underline:     '\x1b[4m', blink: '\x1b[5m', 
-  inverse:       '\x1b[7m', hidden: '\x1b[8m',
-  strikethrough: '\x1b[9m', doubleUnderline: '\x1b[21m',
+  bold:            '\x1b[1m', dim:           '\x1b[2m', 
+  italic:          '\x1b[3m', underline:     '\x1b[4m', 
+  blink:           '\x1b[5m', inverse:       '\x1b[7m', 
+  hidden:          '\x1b[8m', strikethrough: '\x1b[9m', 
+  doubleUnderline: '\x1b[21m',
 
   // Fg Colors
   black:   '\x1b[30m', brightBlack:   '\x1b[90m',
