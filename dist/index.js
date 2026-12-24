@@ -6,23 +6,6 @@
  * @see http://github.com/mahdiDevRoom/ansi
  */
 
-export type MouseButton =
-  | 'left'
-  | 'middle'
-  | 'right'
-  | 'extra1'
-  | 'extra2';
-
-export type MouseEventType =
-  | 'press'
-  | 'release'
-  | 'move'
-  | 'drag'
-  | 'scrollUp'
-  | 'scrollDown'
-  | 'scrollLeft'
-  | 'scrollRight';
-  
 export default {
   // Effects
   reset:         '\x1b[0m', bold: '\x1b[1m',
@@ -52,12 +35,12 @@ export default {
   whiteBg:   '\x1b[47m', brightWhiteBg:   '\x1b[107m',
 
   // 256 Colors
-  color256:   (n: number) => `\x1b[38;5;${n}m`,
-  bgColor256: (n: number) => `\x1b[48;5;${n}m`,
+  color256:   (n) => `\x1b[38;5;${n}m`,
+  bgColor256: (n) => `\x1b[48;5;${n}m`,
 
   // Rgb Colors
-  rgb:   (r: number, g: number, b: number) => `\x1b[38;2;${r};${g};${b}m`,
-  bgRgb: (r: number, g: number, b: number) => `\x1b[48;2;${r};${g};${b}m`,
+  rgb:   (r, g, b) => `\x1b[38;2;${r};${g};${b}m`,
+  bgRgb: (r, g, b) => `\x1b[48;2;${r};${g};${b}m`,
 
   // Configs
   applicationModeOn: '\x1b[?1h',
@@ -130,9 +113,9 @@ export default {
     nextLine: (n = 1) => `\x1b[${n}E`,
     prevLine: (n = 1) => `\x1b[${n}F`,
 
-    column: (n: number) => `\x1b[${n}G`,
-    row: (n: number) => `\x1b[${n}d`,
-    to: (row: number, column: number) => `\x1b[${row};${column}H`,
+    column: (n) => `\x1b[${n}G`,
+    row: (n) => `\x1b[${n}d`,
+    to: (row, column) => `\x1b[${row};${column}H`,
 
 
     forwardTab: (n = 1) => `\x1b[${n}I`,
@@ -179,7 +162,7 @@ export default {
   },
 
   // Parse Mouse
-  parseMouse: (input: string) => {
+  parseMouse: (input) => {
     const match = input.match(/^\x1b\[<(\d+);(\d+);(\d+)([Mm])$/);
     if (!match) return null;
 
@@ -200,16 +183,16 @@ export default {
 
     const buttonNames = ['left', 'middle', 'right', 'extra1', 'extra2'];
 
-    let button: MouseButton | null = null;
-    let type: MouseEventType;
+    let button = null;
+    let type;
 
     if (wheel) {
-      type = ['scrollUp', 'scrollDown', 'scrollLeft', 'scrollRight'][buttonCode] as MouseEventType;
+      type = ['scrollUp', 'scrollDown', 'scrollLeft', 'scrollRight'][buttonCode];
     } else {
       if (extra) {
         button = buttonCode === 0 ? 'extra1' : 'extra2';
       } else if (buttonCode !== 3) {
-        button = buttonNames[buttonCode] as MouseButton | null;
+        button = buttonNames[buttonCode];
       }
 
       if (motion) {
